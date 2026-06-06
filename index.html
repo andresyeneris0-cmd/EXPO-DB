@@ -367,9 +367,6 @@
 
         <p><!-- ✏️ Explicación breve del concepto 3 --></p>
       </div>
-<video width="600" controls>
-    <source src=https://www.youtube.com/shorts/IubpCJje29w?feature=share type="video/mp4">
-</video>
 
     </div>
 
@@ -487,7 +484,7 @@ Imagina una tabla llamada FINCA_GANADERA donde se registra el inventario de los 
                y style="color:var(--red)" para los problemas de redundancia -->
              <tr class="row-hint"></tr>
           <td colspan="6"> 
-              <p class="row-hint"> A-02,&nbsp;&nbsp;&nbsp;&nbsp; Vaca &nbsp;&nbsp;&nbsp;&nbsp; 500 &nbsp;&nbsp;&nbsp;&nbsp;, Lote 1 &nbsp;&nbsp;&nbsp;&nbsp;Texto1&nbsp;&nbsp;&nbsp;&nbsp;Texto2Buen pasto</p>
+              <p class="row-hint"> A-02,&nbsp;&nbsp;&nbsp;&nbsp; Vaca &nbsp;&nbsp;&nbsp;&nbsp; 500 &nbsp;&nbsp;&nbsp;&nbsp;, Lote 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Buen pasto</p>
               <p class="row-hint"> A-03, Toro , 750 , Lote 1 , Buen pasto</p>
             </td>
 
@@ -506,11 +503,11 @@ Imagina una tabla llamada FINCA_GANADERA donde se registra el inventario de los 
     <div class="grid-2" style="margin-top:1.5rem">
       <div class="callout warn">
         <div class="callout-label"><i class="fas fa-exclamation-circle"></i> Problema 1FN detectado</div>
-        <p><!-- ✏️ Describe qué campos violan la 1FN en tu tabla y por qué --></p>
+        <p><!-- ✏️ Describe qué campos violan la 1FN en tu tabla y por qué --></p >En la tabla proporcionada, se identifican violaciones a la Primera Forma Normal (1FN) debido a la presencia de campos que contienen múltiples valores. Específicamente, el campo "id_animal" contiene dos identificadores separados por una coma (A-02, A-03), lo que indica que se están almacenando múltiples animales en una sola celda. Además, el campo "id_lote" también presenta un problema similar al contener dos valores (Lote 1, Lote 2) en una sola celda. Estas violaciones a la 1FN dificultan la organización y consulta eficiente de los datos, ya que cada campo debe contener un solo valor atómico para cumplir con esta forma normal.
       </div>
       <div class="callout error">
         <div class="callout-label"><i class="fas fa-times-circle"></i> Problema 2FN / 3FN detectado</div>
-        <p><!-- ✏️ Describe qué datos se repiten y qué dependencias incorrectas hay --></p>
+        <p><!-- ✏️ Describe qué datos se repiten y qué dependencias incorrectas hay --></p>En la tabla proporcionada, se observa una violación a la Segunda Forma Normal (2FN) y a la Tercera Forma Normal (3FN) debido a la presencia de datos repetidos y dependencias incorrectas. Específicamente, el campo "condicion_suelo" presenta redundancia al contener información que depende del "id_lote". Por ejemplo, tanto el Lote 1 como el Lote 2 tienen la misma condición de suelo para todos los animales asociados a cada lote, lo que indica una dependencia parcial entre "condicion_suelo" e "id_lote". Además, esta estructura también viola la 3FN, ya que "condicion_suelo" no depende únicamente de la clave primaria (id_animal), sino que también depende de otro campo (id_lote), lo que genera una dependencia transitiva. Esta situación dificulta la integridad y eficiencia de la base de datos, ya que cualquier cambio en la condición del suelo requeriría actualizar múltiples registros, aumentando el riesgo de inconsistencias.
       </div>
     </div>
 
@@ -618,18 +615,18 @@ Elimina dependencias transitivas y reduce la redundancia de datos.
             <tr>
               <!-- ✏️ Escribe los encabezados de tu tabla en 1FN.
                        Recuerda: la PK es compuesta, márcala con * -->
-              <th>campo_pk_1 *</th>
+              <th>id_animal (PK_1) *</th>
               
-              <th>campo_pk_2 *</th>
-              <th>campo_3</th>
-              <th>campo_4</th>
+              <th>fecha_tratamiento (PK_2)*</th>
+              <th>medicamento (Atómico)</th>
+              <th>dosis (Atómico)</th>
             </tr>
           </thead>
           <tbody>
             <!-- ✏️ Llena con los datos de tu caso ya en 1FN.
                      Usa class="pk" en las celdas de clave primaria -->
             <tr class="row-hint">
-              <td colspan="4">✏️ Llena esta tabla con los datos de tu caso en 1FN</td>
+              <td colspan="4"> &nbsp; &nbsp; &nbsp;VAC-001 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-06-01 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;	 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span style="margin-right: 100px;"></span><span></span>Fiebre Aftosa &nbsp; &nbsp; &nbsp; &nbsp; <span style="margin-right: 100px;"></span><span></span><span style="margin-right: 100px;"></span><span></span>2 ml</td>
             </tr>
           </tbody>
         </table>
@@ -853,11 +850,13 @@ Elimina dependencias transitivas y reduce la redundancia de datos.
 
     <p class="section-lead">
       <!-- ✏️ Explica qué es un diccionario de datos y por qué es importante -->
-    </p>
+    </p>Un diccionario de datos es, en pocas palabras, el "manual de instrucciones" o el catálogo centralizado de una base de datos o de un sistema de información. No almacena los datos reales (como el nombre de un cliente o el precio de un producto), sino que almacena metadatos, es decir, datos sobre los datos.
+
 
     <div class="callout info">
       <div class="callout-label"><i class="fas fa-lightbulb"></i> Definición</div>
-      <p><!-- ✏️ Escribe la definición formal de diccionario de datos --></p>
+      <p><!-- ✏️ Escribe la definición formal de diccionario de datos --></p>Un diccionario de datos es un repositorio centralizado de metadatos de acceso estructurado que contiene las definiciones lógicas, características sintácticas, restricciones de integridad y relaciones de todos los elementos de datos que componen un sistema de información o una base de datos.
+
     </div>
 
 
@@ -951,7 +950,8 @@ Elimina dependencias transitivas y reduce la redundancia de datos.
 
     <div class="reflection-card">
       <div class="reflection-text">
-        <p><!-- ✏️ Párrafo 1: ¿Qué aprendieron sobre normalización? --></p>
+        <p><!-- ✏️ Párrafo 1: ¿Qué aprendieron sobre normalización? --></p>La normalización de bases de datos es el proceso de organizar los datos en un modelo relacional para reducir la redundancia y evitar anomalías al insertar, actualizar o eliminar registros. Su objetivo es asegurar que cada dato se guarde en un solo lugar y que las dependencias lógicas tengan sentido.
+
         <br>
         <p><!-- ✏️ Párrafo 2: ¿Qué fue lo más difícil del proceso? --></p>
         <br>
@@ -1004,16 +1004,26 @@ Elimina dependencias transitivas y reduce la redundancia de datos.
       <li>
         <i class="fas fa-book"></i>
         <!-- ✏️ Referencia 1 en formato APA -->
+
+📚 Libros Fundamentales de Bases de Datos y Análisis de Sistemas
+Elmasri, R., & Navathe, S. B. (2016). Fundamentos de Sistemas de Bases de Datos (7ª ed.). Pearson Educación.
+
+Aporte: Es el texto de referencia global para comprender formalmente las dependencias funcionales, el proceso algorítmico de la normalización (1FN, 2FN, 3FN) y las anomalías de actualización.
+
+Silberschatz, A., Korth, H. F., & Sudarshan, S. (2014). Fundamentos de Bases de Datos (6ª ed.). McGraw-Hill.
       </li>
 
       <li>
         <i class="fas fa-book"></i>
-        <!-- ✏️ Referencia 2 en formato APA -->
+        <!-- ✏️ Referencia 2 en formato APA -->🌐 Estándares e Institutos de Referencia
+ISO/IEC 11179: Information technology — Metadata registries (MDR).
+
+Aporte: Es el estándar internacional que regula la especificación y estandarización de los metadatos, dictando cómo deben estructurarse formalmente los diccionarios de datos y los registros de información a nivel empresarial.
       </li>
 
       <li>
         <i class="fas fa-globe"></i>
-        <!-- ✏️ Referencia web (incluye URL y fecha de consulta) -->
+        <!-- ✏️ Referencia web (incluye URL y fecha de consulta) -->Codd, E. F. (1970). "A Relational Model of Data for Large Shared Data Banks". Communications of the ACM, 13(6), 377–387.
       </li>
 
       <!-- ✏️ Agrega más <li> según las fuentes que usaron -->
